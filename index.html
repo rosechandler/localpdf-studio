@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalPDF Studio — 100% Offline PDF Sign, Fill, Merge, Split, Compress &amp; Redact</title>
+  <meta name="description" content="Sign, fill forms, permanently redact, merge, split, and compress PDFs 100% locally inside Chrome &amp; Edge. Zero cloud uploads, zero subscriptions, zero document hostage paywalls." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --emerald: #047857;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900; letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--primary); }
+    .hero { padding: 64px 0 44px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #ecfdf5; color: var(--emerald); border: 1px solid #a7f3d0;
+      font-size: 12.5px; font-weight: 700; padding: 5px 13px; border-radius: 99px;
+      margin-bottom: 18px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -0.025em; max-width: 760px; margin: 0 auto 16px; }
+    .sub { font-size: 18px; color: var(--muted); max-width: 650px; margin: 0 auto 28px; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 24px; border-radius: 10px; font-weight: 700; font-size: 15px;
+      text-decoration: none; transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-sec { background: var(--surface); color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-sec:hover { border-color: #94a3b8; }
+    .trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+    .section { padding: 44px 0; }
+    .section h2 { font-size: 28px; text-align: center; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 30px; font-size: 15.5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .card h3 { font-size: 16.5px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .tag-free { background: #ecfdf5; color: var(--emerald); }
+    .tag-pro { background: #fef3c7; color: #92400e; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 780px; margin: 0 auto; }
+    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    .price-card.featured { border: 2px solid var(--primary); box-shadow: 0 12px 30px rgba(220, 38, 38, 0.08); }
+    .price-num { font-size: 38px; font-weight: 900; margin: 10px 0 4px; }
+    .price-num span { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .plist { list-style: none; margin: 18px 0 24px; display: flex; flex-direction: column; gap: 9px; font-size: 14.5px; color: #334155; }
+    .plist li::before { content: "✓"; color: var(--emerald); font-weight: 900; margin-right: 9px; }
+    footer {
+      margin-top: 48px; padding: 28px 0 42px; border-top: 1px solid var(--border);
+      text-align: center; font-size: 13.5px; color: var(--muted);
+    }
+    footer a { color: var(--muted); margin: 0 10px; text-decoration: none; font-weight: 600; }
+    footer a:hover { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./">
+        <span class="brand-mark">PDF</span>
+        <span>LocalPDF Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeCkB6TTU5AGHjTaaW7-diBs0yBkle-if6NIcGn9MLVFbSH5w/viewform" target="_blank" rel="noopener">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill"><span class="dot"></span> 100% Browser-Local &middot; Zero Cloud Uploads &middot; Zero Subscriptions</div>
+      <h1>Sign, Fill, Merge, Compress &amp; Permanently Redact PDFs — Offline.</h1>
+      <p class="sub">
+        Tired of PDF editors that upload your private tax forms to cloud servers or trap you in $30/month subscriptions at the Save button? LocalPDF Studio runs entirely inside Chrome &amp; Edge on your own device.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Try 3 Free Pro Uses &middot; $19 Once Forever</a>
+        <a class="btn btn-sec" href="privacy.html">Read Our Zero-Upload Guarantee</a>
+      </div>
+      <div class="trust">
+        <span>✓ Zero server uploads</span>
+        <span>✓ Zero host permissions</span>
+        <span>✓ Zero watermarks</span>
+        <span>✓ Works 100% offline</span>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Everything You Need in One Private Workspace</h2>
+      <p class="section-sub">Fast, crisp on Retina displays, and supports iPhone HEIC &amp; Android photos out of the box.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag tag-free">FREE FOREVER</span>
+          <h3>Sign &amp; Fill Forms</h3>
+          <p>Draw or type signatures, add text in 7 fonts (including CJK/Unicode), stamp today's date, checkmarks, whiteout, and multi-color highlights — with zero watermarks.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pro">PRO &middot; 3 FREE USES</span>
+          <h3>True Permanent Redact</h3>
+          <p>Unlike fake black rectangles you can copy-paste through, True Redact flattens redacted pages into pixels to physically destroy sensitive text and scrubs PDF metadata.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pro">PRO &middot; 3 FREE USES</span>
+          <h3>Photo Signature + iPhone HEIC</h3>
+          <p>Snap a photo of your handwritten signature on paper (JPG, PNG, HEIC, WebP, AVIF) and automatically remove the white paper background into a clean transparent PNG.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-free">FREE UP TO 3 FILES</span>
+          <h3>Merge &amp; Organize Pages</h3>
+          <p>Combine PDFs and photos into one clean PDF. Drag cards to reorder pages, rotate 90&deg;, or delete blank pages. Pro unlocks unlimited files and iPhone HEIC photos.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-free">FREE EXTRACT</span>
+          <h3>Split &amp; Extract Pages</h3>
+          <p>Extract specific pages (like <code>1-3, 5, 8-10</code>) into a clean PDF for free, or batch-split every page into a local <code>.zip</code> archive with Pro.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pro">PRO &middot; 3 FREE USES</span>
+          <h3>Smart Local PDF Compressor</h3>
+          <p>Shrink oversized scanned PDFs to fit 2 MB / 5 MB visa, email, and job portal limits — with a never-grow safeguard that preserves already-compact files losslessly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2>Simple, Honest Pricing — Zero Subscriptions</h2>
+      <p class="section-sub">Try any Pro feature with 3 full-quality free uses (no credit card, never expires). Pay once only if you love it.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Free Forever</h3>
+          <div class="price-num">$0 <span>forever</span></div>
+          <ul class="plist">
+            <li>Sign PDF (Draw &amp; Type signatures)</li>
+            <li>Fill Text, Date, Checkmarks, Whiteout &amp; Highlight</li>
+            <li>Rotate, reorder &amp; delete pages</li>
+            <li>Extract selected pages into a new PDF</li>
+            <li>Merge up to 3 standard files (PDF, JPG, PNG, WebP)</li>
+            <li>Includes <strong>3 free full-quality Pro uses</strong> to try everything</li>
+          </ul>
+          <a class="btn btn-sec" style="width:100%;" href="#features">Included in Extension</a>
+        </div>
+
+        <div class="price-card featured">
+          <h3>Lifetime Pro</h3>
+          <div class="price-num">$19 <span>one-time</span></div>
+          <ul class="plist">
+            <li><strong>True Permanent Redact</strong> + metadata scrubbing</li>
+            <li><strong>Photo Signature Studio</strong> (transparent PNG + iPhone HEIC)</li>
+            <li><strong>Smart Local PDF Compressor</strong> (never-grow safeguard)</li>
+            <li><strong>Split All Pages to .zip</strong> locally</li>
+            <li><strong>Unlimited Merge</strong> (unlimited PDFs &amp; HEIC/Android photos)</li>
+            <li>No subscription &middot; Activate on up to 5 devices</li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%;" href="https://buy.polar.sh/polar_cl_Uor4NLip6zy2OvfKnctiyQdVnbU7f5sYUl5YF49TzkT" target="_blank" rel="noopener">Get Lifetime Pro &mdash; $19 Once</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p style="margin-bottom:10px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Refund Policy</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeCkB6TTU5AGHjTaaW7-diBs0yBkle-if6NIcGn9MLVFbSH5w/viewform" target="_blank" rel="noopener">Feedback &amp; Support</a>
+      </p>
+      <p>&copy; 2026 LocalPDF Studio. 100% browser-local PDF tools.</p>
+    </div>
+  </footer>
+</body>
+</html>
